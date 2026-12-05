@@ -17,27 +17,22 @@ public class Student {
     public String getStudentId() {
         return studentId;
     }
-
     // UPDATE STUDENT ID
     public void setStudentId(String studentId) {
         this.studentId = studentId;
     }
-
     // GET NAME
     public String getName() {
         return name;
     }
-
     // UPDATE NAME
     public void setName(String name) {
         this.name = name;
     }
-
     // GET TRANSACTION TYPE
     public String getTransactionType() {
         return transactionType;
     }
-
     // UPDATE TRANSACTION TYPE
     public void setTransactionType(String transactionType) {
         this.transactionType = transactionType;
