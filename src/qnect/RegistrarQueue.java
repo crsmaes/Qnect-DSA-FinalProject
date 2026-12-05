@@ -200,3 +200,4 @@ public class RegistrarQueue {
         return front == null;
     }
 }
+
