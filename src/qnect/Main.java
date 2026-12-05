@@ -1,4 +1,3 @@
-
 package qnect;
 
 import java.util.Scanner;
