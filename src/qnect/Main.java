@@ -1,7 +1,5 @@
 package qnect;
-
 import java.util.Scanner;
-
 public class Main {
 
     private static Scanner scanner = new Scanner(System.in);
@@ -9,9 +7,7 @@ public class Main {
     private static StudentManager studentManager = new StudentManager();
 
     public static void main(String[] args){
-
         int choice;
-
         do {
             System.out.println("\n======================================");
             System.out.println("       QNECT REGISTRAR QUEUE SYSTEM");
@@ -62,7 +58,6 @@ public class Main {
             }
 
         } while (choice != 0);
-
         scanner.close();
     }
 
@@ -80,7 +75,6 @@ public class Main {
 
         String name = readText("Enter Student Name: ");
         String transaction = chooseTransactionType();
-
         Student student = new Student(studentId, name, transaction);
 
         registrarQueue.enqueue(student);
@@ -96,11 +90,8 @@ public class Main {
     private static void addStudentToExistingQueue() {
 
         System.out.println("\n========== ADD STUDENT TO QUEUE ==========");
-
         int queueNumber = readInt("Enter Queue Number: ");
-
         QueueEntry entry = registrarQueue.findByQueueNumber(queueNumber);
-
         if (entry == null) {
             System.out.println("Queue not found.");
             return;
@@ -117,7 +108,6 @@ public class Main {
         }
 
         String studentId = readText("Enter Student ID: ");
-
         if (studentManager.findById(studentId) != null) {
             System.out.println("Student ID already exists.");
             return;
@@ -125,14 +115,12 @@ public class Main {
 
         String name = readText("Enter Student Name: ");
         String transaction = chooseTransactionType();
-
         if (!entry.getStudents()[0].getTransactionType().equals(transaction)) {
             System.out.println("Transaction type does not match this queue.");
             return;
         }
 
         Student student = new Student(studentId, name, transaction);
-
         if (registrarQueue.addStudentToQueue(queueNumber, student)) {
             studentManager.addStudent(student);
             System.out.println("Student successfully added to Q" + queueNumber);
@@ -145,7 +133,6 @@ public class Main {
     private static void callNextQueue() {
 
         QueueEntry entry = registrarQueue.peek();
-
         if (entry == null) {
             System.out.println("There are no waiting queues.");
             return;
@@ -183,7 +170,6 @@ public class Main {
 
         registrarQueue.updateStatus(entry.getQueueNumber(), "Completed");
         registrarQueue.dequeue();
-
         System.out.println("The next queue may now be called.");
     }
 
@@ -244,9 +230,7 @@ public class Main {
     private static void cancelQueue() {
 
         System.out.println("\n========== CANCEL QUEUE ==========");
-
         int queueNumber = readInt("Enter Queue Number to cancel: ");
-
         if (registrarQueue.cancelQueue(queueNumber)) {
             System.out.println("Queue Q" + queueNumber + " cancelled.");
         } else {
@@ -256,9 +240,7 @@ public class Main {
 
     // STUDENT RECORDS MENU
     private static void studentRecordsMenu() {
-
         int choice;
-
         do {
             System.out.println("\n========== STUDENT RECORDS ==========");
             System.out.println("1. Add Student Record");
@@ -299,9 +281,7 @@ public class Main {
     private static void addStudentRecord() {
 
         System.out.println("\n========== ADD STUDENT RECORD ==========");
-
         String id = readText("Enter Student ID: ");
-
         if (studentManager.findById(id) != null) {
             System.out.println("Student ID already exists.");
             return;
@@ -309,7 +289,6 @@ public class Main {
 
         String name = readText("Enter Student Name: ");
         String transaction = chooseTransactionType();
-
         Student student = new Student(id, name, transaction);
         studentManager.addStudent(student);
 
@@ -321,7 +300,6 @@ public class Main {
 
         String id = readText("Enter Student ID: ");
         Student student = studentManager.findById(id);
-
         if (student != null) {
             System.out.println(student);
         } else {
@@ -333,7 +311,6 @@ public class Main {
     private static void updateStudentRecord() {
 
         System.out.println("\n========== UPDATE STUDENT RECORD ==========");
-
         String id = readText("Enter Student ID: ");
         Student student = studentManager.findById(id);
 
@@ -362,9 +339,7 @@ public class Main {
     private static void deleteStudentRecord() {
 
         System.out.println("\n========== DELETE STUDENT RECORD ==========");
-
         String id = readText("Enter Student ID: ");
-
         if (registrarQueue.containsStudentId(id)) {
             System.out.println("Cannot delete a student who is in an active queue.");
             return;
@@ -387,9 +362,7 @@ public class Main {
         System.out.println("4. Other Document Requests");
 
         while (true) {
-
             int choice = readInt("Select transaction type (1-4): ");
-
             switch (choice) {
                 case 1:
                     return "Enrollment";
@@ -413,15 +386,11 @@ public class Main {
     }
 
     private static int readInt(String prompt) {
-
         while (true) {
-
             System.out.print(prompt);
-
             try {
                 int number = Integer.parseInt(scanner.nextLine().trim());
                 return number;
-
             } catch (NumberFormatException e) {
                 System.out.println("Please enter a valid number.");
             }
