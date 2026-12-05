@@ -9,7 +9,7 @@ public class Main {
     private static RegistrarQueue registrarQueue = new RegistrarQueue();
     private static StudentManager studentManager = new StudentManager();
 
-    public static void main(String[] args) {
+    public static void main(String[] args){
 
         int choice;
 
