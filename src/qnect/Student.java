@@ -3,7 +3,7 @@ package qnect;
 public class Student {
 
     private String studentId;
-    private String name;
+    private String name; 
     private String transactionType;
 
     // CONSTRUCTOR
