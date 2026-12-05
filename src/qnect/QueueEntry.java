@@ -9,10 +9,8 @@ public class QueueEntry {
 
     // CONSTRUCTOR
     public QueueEntry(int queueNumber, Student firstStudent) {
-
         this.queueNumber = queueNumber;
         this.students = new Student[3];
-
         this.students[0] = firstStudent;
         this.studentCount = 1;
         this.status = "Waiting";
@@ -40,7 +38,6 @@ public class QueueEntry {
 
     // GET STUDENT BY INDEX
     public Student getStudent(int index) {
-
         if (index < 0 || index >= studentCount) {
             return null;
         }
@@ -55,7 +52,6 @@ public class QueueEntry {
 
     // ADD STUDENT TO QUEUE
     public boolean addStudent(Student student) {
-
         if (student == null || studentCount >= 3) {
             return false;
         }
@@ -67,7 +63,6 @@ public class QueueEntry {
 
         students[studentCount] = student;
         studentCount++;
-
         return true;
     }
 
@@ -75,7 +70,6 @@ public class QueueEntry {
     public boolean containsStudentId(String studentId) {
 
         for (int i = 0; i < studentCount; i++) {
-
             if (students[i].getStudentId().equalsIgnoreCase(studentId)) {
                 return true;
             }
