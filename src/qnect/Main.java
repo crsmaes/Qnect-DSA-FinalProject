@@ -92,7 +92,7 @@ public class Main {
         System.out.println("Status: Waiting");
     }
 
-    // ADD STUDENT TO EXISTING QUEUE
+    // ADD STUDENT TO EXISTING QUEU
     private static void addStudentToExistingQueue() {
 
         System.out.println("\n========== ADD STUDENT TO QUEUE ==========");
