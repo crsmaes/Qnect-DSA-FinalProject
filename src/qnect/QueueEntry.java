@@ -1,4 +1,3 @@
-
 package qnect;
 
 public class QueueEntry {
