@@ -169,7 +169,7 @@ public class RegistrarQueue {
 
         QueueNode current = front;
 
-        System.out.println("\n========== QNECT WAITING QUEUE ==========");
+        System.out.println("\n========== QNECT WAITING QUEUE ===========");
 
         while (current != null) {
             current.data.displayEntry();
