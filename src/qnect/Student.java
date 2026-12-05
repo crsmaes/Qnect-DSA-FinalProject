@@ -44,7 +44,7 @@ public class Student {
         this.transactionType = transactionType;
     }
 
-    // DISPLAY STUDENT INFORMATION
+  // DISPLAY STUDENT INFORMATION
     @Override
     public String toString() {
         return "\nStudent ID: " + studentId
